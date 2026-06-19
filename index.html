@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMED Setup Optimizer &amp; Changeover Simulator</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <i class="fa-solid fa-stopwatch-20"></i>
+                <div class="logo-text">
+                    <h1>SMED Setup Optimizer</h1>
+                    <span>Single Minute Exchange of Die (SMED) Changeover Simulator</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="case-selector-wrapper">
+                    <label for="case-select"><i class="fa-solid fa-folder-open"></i> Industry Case:</label>
+                    <select id="case-select" class="form-select">
+                        <option value="stamping">Arjun Cycles Stamping Press (Mfg)</option>
+                        <option value="hospital">Apollo Hospital Operating Theatre (Service)</option>
+                        <option value="pitstop">Formula 1 Pit Stop (Elite Performance)</option>
+                        <option value="molding">Plastics Injection Molding Line (Mfg)</option>
+                        <option value="bottling">Beverage Bottling Line Flavor Swap (Food/Bev)</option>
+                        <option value="cnc">CNC Machining Fixture Calibration (Mfg)</option>
+                        <option value="aviation">Commercial Aircraft Gate Turnaround (Aviation)</option>
+                        <option value="hotel">Luxury Hotel Room Clean-Over (Hospitality)</option>
+                        <option value="database">Server Database Schema Migration (Software)</option>
+                        <option value="logistics">E-Commerce Packing Station Shift Swap (Logistics)</option>
+                        <option value="custom">Custom Sandbox Workspace</option>
+                    </select>
+                </div>
+                <button id="reset-case-btn" class="btn btn-secondary" style="color: var(--danger); border-color: rgba(239, 68, 68, 0.3);">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Case
+                </button>
+                <button id="pdf-export-btn" class="btn btn-primary" title="Generate comprehensive PDF document of all steps">
+                    <i class="fa-solid fa-file-pdf"></i> Export PDF Report
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="app-workspace">
+            <!-- Sidebar Navigation -->
+            <aside class="app-sidebar">
+                <div class="pipeline-heading">SMED 4-Step Pipeline</div>
+                <nav class="pipeline-nav">
+                    <a href="#welcome" class="nav-step active" data-step="welcome">
+                        <span class="step-num">0</span>
+                        <span class="step-label">Overview &amp; Case Study</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#step1" class="nav-step" data-step="1">
+                        <span class="step-num">1</span>
+                        <span class="step-label">Observe &amp; Record</span>
+                        <span class="step-tag">Step 1</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#spaghetti" class="nav-step" data-step="spaghetti">
+                        <span class="step-num">2</span>
+                        <span class="step-label">Process Flow (Spaghetti)</span>
+                        <span class="step-tag">Layout</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#step2" class="nav-step" data-step="2">
+                        <span class="step-num">3</span>
+                        <span class="step-label">Separate Internal/External</span>
+                        <span class="step-tag">Step 2</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#step3" class="nav-step" data-step="3">
+                        <span class="step-num">4</span>
+                        <span class="step-label">Convert Internal &rarr; External</span>
+                        <span class="step-tag">Step 3</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#step4" class="nav-step" data-step="4">
+                        <span class="step-num">5</span>
+                        <span class="step-label">Streamline &amp; Parallelize</span>
+                        <span class="step-tag">Step 4</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#results" class="nav-step" data-step="results">
+                        <span class="step-num">6</span>
+                        <span class="step-label">Realized Savings &amp; Capacity</span>
+                        <span class="step-tag">Results</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                    <a href="#rag" class="nav-step" data-step="rag">
+                        <span class="step-num">7</span>
+                        <span class="step-label">SMED RAG Knowledge</span>
+                        <span class="step-tag">RAG</span>
+                        <i class="fa-solid fa-chevron-right step-chevron"></i>
+                    </a>
+                </nav>
+
+                <div class="smed-kpi-summary">
+                    <div class="kpi-mini-title">Downtime Reduction</div>
+                    <div class="kpi-mini-value" id="kpi-mini-pct">0.0%</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="kpi-mini-progress" style="width: 0%"></div>
+                    </div>
+                    <div class="kpi-mini-sub" id="kpi-mini-time">90 min &rarr; 90 min</div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="app-content-container" id="pdf-content">
+                
+                 <!-- SECTION 0: WELCOME & OVERVIEW -->
+                <section id="welcome" class="section-view active">
+                    <div class="glass-card welcome-hero">
+                        <h2 class="section-title text-gradient">SMED: Shingo's Setup Paradigm</h2>
+                        <p class="section-desc">
+                            In traditional operations, long machine setup and changeover times force manufacturers into the "Batch Size Trap": running massive batches to amortize high setup costs. This creates bloated inventory, hides defects, and drags down Process Cycle Efficiency (PCE).
+                        </p>
+                        <p class="section-desc">
+                            SMED (Single Minute Exchange of Die), developed by Shigeo Shingo, converts changeover from a production-stopping roadblock into a streamlined, high-speed routine. The goal is to reduce changeover times to a single digit (under 10 minutes).
+                        </p>
+                        <div class="alert alert-info" style="color: #0c5460; background-color: #d1ecf1; border-color: #bee5eb;">
+                            <i class="fa-solid fa-circle-info" style="color: #0c5460;"></i>
+                            <div>
+                                <strong>Core Principle:</strong> Setup operations are divided into <strong>Internal</strong> (must be done while the machine is fully stopped) and <strong>External</strong> (can be done before the machine stops or after it starts).
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-study-details-grid">
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-building-circle-check"></i> Current Selected Case Details</h3>
+                            <div class="case-info-box" id="case-study-overview">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                        <div class="glass-card">
+                            <h3><i class="fa-solid fa-chart-line"></i> Operational Impact Targets</h3>
+                            <ul class="impact-targets-list" id="case-study-targets">
+                                <!-- Populated dynamically by JS -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 1: OBSERVE & RECORD -->
+                <section id="step1" class="section-view">
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h2 class="section-title" style="margin-bottom:0;"><span class="badge badge-step">Step 1</span> Observe, Record &amp; Manage Changeover Tasks</h2>
+                            <div class="case-selector-wrapper" style="padding:4px 8px; font-size:0.85rem;">
+                                <label for="unit-select-step1"><i class="fa-solid fa-clock"></i> Time Unit:</label>
+                                <select class="form-select unit-select-trigger" id="unit-select-step1" style="font-size:0.8rem; padding:4px 8px;">
+                                    <option value="minutes">Minutes (m)</option>
+                                    <option value="seconds">Seconds (s)</option>
+                                    <option value="hours">Hours (h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="section-desc">
+                            Map the current state changeover sequence. You can add new processes, modify step names, edit durations, specify prerequisite relationships, or check external lock status for loaded and custom cases alike.
+                        </p>
+                        
+                        <div class="task-builder-wrapper">
+                            <div class="task-form-block glass-card">
+                                <h3 style="margin-bottom:12px; font-family: var(--font-heading);"><i class="fa-solid fa-circle-plus"></i> Task Editor / Creator</h3>
+                                <form id="add-task-form" class="task-form">
+                                    <input type="hidden" id="edit-task-id" value="">
+                                    <div class="form-row-grid">
+                                        <div class="form-group">
+                                            <label for="task-name">Task Description <span class="info-icon" title="Clear physical name of the setup task (e.g. Remove die bolts).">i</span></label>
+                                            <input type="text" id="task-name" placeholder="e.g., Search for 14mm tools" required class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="task-duration">Duration (<span class="time-unit-label">min</span>) <span class="info-icon" title="Time taken to perform this task under normal conditions.">i</span></label>
+                                            <input type="number" id="task-duration" step="0.1" min="0.1" placeholder="e.g., 5.0" required class="form-input">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="task-default-state">Initial State <span class="info-icon" title="Starting status. Choose whether it starts as Internal (stopped) or External.">i</span></label>
+                                            <select id="task-default-state" class="form-select">
+                                                <option value="internal">Internal (Stopped)</option>
+                                                <option value="external">External (Running)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-row-grid mt-3">
+                                        <div class="form-group">
+                                            <label for="task-prereq">Prerequisite Task (Must finish before this starts) <span class="info-icon" title="Sequence dependency constraint. Pre-staging must finish before physical mounting can begin.">i</span></label>
+                                            <select id="task-prereq" class="form-select">
+                                                <option value="">None</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="task-constraint">External Stoppage Constraint (Reason it can't go external) <span class="info-icon" title="Structural hazard or physical dependency locking this task to internal.">i</span></label>
+                                            <select id="task-constraint" class="form-select">
+                                                <option value="">No Constraint (Can be converted to External)</option>
+                                                <option value="physical">Physical Dependency (Must touch machine internals)</option>
+                                                <option value="safety">Safety Locked (High Voltage / Temp hazard while running)</option>
+                                                <option value="tools">Tooling Locked (Needs die physically in-place to align)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions mt-3">
+                                        <button type="submit" class="btn btn-primary" id="submit-task-btn"><i class="fa-solid fa-plus"></i> Add Task</button>
+                                        <button type="button" class="btn btn-secondary" id="cancel-edit-btn" style="display:none;">Cancel Edit</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="table-container">
+                                <table class="smed-table" id="task-list-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Task Description</th>
+                                            <th>Duration (<span class="time-unit-label">min</span>)</th>
+                                            <th>Initial State</th>
+                                            <th>Prerequisite</th>
+                                            <th>Constraint / Lock Status</th>
+                                            <th class="actions-col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="task-list-tbody">
+                                        <!-- Dynamically loaded -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            
+                            <div class="timeline-visualization glass-card mt-4">
+                                <h3>Initial Timeline Allocation</h3>
+                                <div class="timeline-bar-wrapper">
+                                    <div class="timeline-segments" id="initial-timeline-segments"></div>
+                                </div>
+                                <div class="timeline-legend" style="margin-bottom:16px;">
+                                    <span class="legend-item"><span class="legend-box segment-internal"></span> Internal (Machine Stopped)</span>
+                                    <span class="legend-item"><span class="legend-box segment-external"></span> External (Machine Running)</span>
+                                </div>
+                            </div>
+
+                         </div>
+                     </div>
+                 </section>
+ 
+                 <!-- SECTION 1.5: PROCESS FLOW SPAGHETTI DIAGRAM -->
+                 <section id="spaghetti" class="section-view">
+                     <div class="glass-card">
+                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                             <h2 class="section-title" style="margin-bottom:0;"><span class="badge badge-step" style="background-color: var(--primary);">Layout</span> Process Flow &amp; Spaghetti Diagrammer</h2>
+                             <button type="button" class="btn btn-secondary" id="toggle-blueprint-btn" style="font-size:0.85rem; padding:6px 12px; display:flex; align-items:center; gap:8px;">
+                                 <i class="fa-solid fa-map-location-dot"></i> <span>Toggle Floorplan Blueprint</span>
+                             </button>
+                         </div>
+                         <p class="section-desc">
+                             Map the physical floorplan layout and sketch the walking routes (Spaghetti Diagrams) of operators during a changeover. Minimizing walking waste releases bottleneck capacity and prevents operator fatigue.
+                         </p>
+                         
+                         <div class="spaghetti-workspace" style="display:flex; flex-direction:column; gap:16px;">
+                             <!-- Draw Controls Toolbar -->
+                             <div class="canvas-toolbar glass-card" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding:12px; background:#f8fafc; border: 1px solid var(--border-color);">
+                                 <div class="toolbar-group" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                     <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Mode:</span>
+                                     <div class="tool-modes" style="display:flex; gap:4px;">
+                                         <button type="button" class="btn btn-secondary tool-btn active" data-tool="free" style="padding:4px 10px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Draw Spaghetti motion lines"><i class="fa-solid fa-pencil"></i> Draw</button>
+                                         <button type="button" class="btn btn-secondary tool-btn" data-tool="erase" style="padding:4px 10px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Erase Spaghetti lines"><i class="fa-solid fa-eraser"></i> Eraser</button>
+                                         <button type="button" class="btn btn-secondary tool-btn" data-tool="select" style="padding:4px 10px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Drag and Move machinery/station boxes"><i class="fa-solid fa-hand"></i> Select/Move</button>
+                                         <button type="button" class="btn btn-secondary tool-btn" data-tool="connect" style="padding:4px 10px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Draw connecting arrows between objects"><i class="fa-solid fa-circle-nodes"></i> Connect</button>
+                                     </div>
+                                 </div>
+
+                                 <div class="toolbar-group" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                     <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Add Object:</span>
+                                     <div class="add-nodes" style="display:flex; gap:4px;">
+                                         <button type="button" class="btn btn-secondary add-node-btn" data-type="operator" style="padding:4px 8px; font-size:0.75rem; display:flex; align-items:center; gap:4px;"><i class="fa-solid fa-user" style="color:var(--success);"></i> Operator</button>
+                                         <button type="button" class="btn btn-secondary add-node-btn" data-type="machine" style="padding:4px 8px; font-size:0.75rem; display:flex; align-items:center; gap:4px;"><i class="fa-solid fa-gears" style="color:#0f172a;"></i> Station</button>
+                                         <button type="button" class="btn btn-secondary add-node-btn" data-type="storage" style="padding:4px 8px; font-size:0.75rem; display:flex; align-items:center; gap:4px;"><i class="fa-solid fa-box" style="color:var(--primary);"></i> Storage</button>
+                                         <button type="button" class="btn btn-secondary add-node-btn" data-type="label" style="padding:4px 8px; font-size:0.75rem; display:flex; align-items:center; gap:4px;"><i class="fa-solid fa-tag" style="color:var(--warning);"></i> Label</button>
+                                         <button type="button" class="btn btn-secondary add-node-btn" data-type="text" style="padding:4px 8px; font-size:0.75rem; display:flex; align-items:center; gap:4px;"><i class="fa-solid fa-font" style="color:var(--text-secondary);"></i> Text</button>
+                                     </div>
+                                 </div>
+
+                                 <div class="toolbar-group" style="display:flex; align-items:center; gap:8px;">
+                                     <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Brush:</span>
+                                     <div class="color-swatches" style="display:flex; gap:6px;">
+                                         <button type="button" class="swatch active" data-color="#1a73e8" style="background:#1a73e8; width:22px; height:22px; border:2px solid #ffffff; border-radius:50%; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; outline:none; transition:transform 0.15s;"></button>
+                                         <button type="button" class="swatch" data-color="#ea4335" style="background:#ea4335; width:22px; height:22px; border:2px solid #ffffff; border-radius:50%; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; outline:none; transition:transform 0.15s;"></button>
+                                         <button type="button" class="swatch" data-color="#34a853" style="background:#34a853; width:22px; height:22px; border:2px solid #ffffff; border-radius:50%; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; outline:none; transition:transform 0.15s;"></button>
+                                         <button type="button" class="swatch" data-color="#fbbc05" style="background:#fbbc05; width:22px; height:22px; border:2px solid #ffffff; border-radius:50%; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; outline:none; transition:transform 0.15s;"></button>
+                                         <button type="button" class="swatch" data-color="#0f172a" style="background:#0f172a; width:22px; height:22px; border:2px solid #ffffff; border-radius:50%; box-shadow:0 0 0 1px #cbd5e1; cursor:pointer; padding:0; outline:none; transition:transform 0.15s;"></button>
+                                     </div>
+                                     <div class="brush-sizes" style="display:flex; gap:4px;">
+                                         <button type="button" class="btn btn-secondary brush-btn active" data-size="3" style="padding:2px 6px; font-size:0.75rem;">Thin</button>
+                                         <button type="button" class="btn btn-secondary brush-btn" data-size="6" style="padding:2px 6px; font-size:0.75rem;">Mid</button>
+                                         <button type="button" class="btn btn-secondary brush-btn" data-size="12" style="padding:2px 6px; font-size:0.75rem;">Thick</button>
+                                     </div>
+                                 </div>
+                                 
+                                 <div class="toolbar-group" style="display:flex; align-items:center; gap:8px;">
+                                     <span style="font-size:0.85rem; font-weight:600; color:var(--text-secondary);">Grid Size:</span>
+                                     <button type="button" class="btn btn-secondary" id="resize-w-minus" style="padding:4px 8px; font-size:0.75rem;" title="Narrow Canvas Width"><i class="fa-solid fa-left-right"></i> W-</button>
+                                     <button type="button" class="btn btn-secondary" id="resize-w-plus" style="padding:4px 8px; font-size:0.75rem;" title="Expand Canvas Width"><i class="fa-solid fa-left-right"></i> W+</button>
+                                     <button type="button" class="btn btn-secondary" id="resize-h-minus" style="padding:4px 8px; font-size:0.75rem;" title="Shrink Canvas Height"><i class="fa-solid fa-up-down"></i> H-</button>
+                                     <button type="button" class="btn btn-secondary" id="resize-h-plus" style="padding:4px 8px; font-size:0.75rem;" title="Expand Canvas Height"><i class="fa-solid fa-up-down"></i> H+</button>
+                                 </div>
+                                 
+                                 <div class="toolbar-group" style="display:flex; gap:6px;">
+                                     <button type="button" class="btn btn-secondary" id="edit-node-text-btn" style="padding:6px 12px; font-size:0.8rem; display:none; align-items:center; gap:6px;" title="Edit selected object text"><i class="fa-solid fa-pen-to-square"></i> Edit Text</button>
+                                     <button type="button" class="btn btn-danger" id="delete-selected-btn" style="padding:6px 12px; font-size:0.8rem; display:none; align-items:center; gap:6px;" title="Delete selected object or link"><i class="fa-solid fa-trash-can"></i> Delete</button>
+                                     <button type="button" class="btn btn-secondary" id="undo-canvas-btn" style="padding:6px 12px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Undo last draw or move"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+                                     <button type="button" class="btn btn-secondary" id="clear-canvas-btn" style="padding:6px 12px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Wipe canvas clean"><i class="fa-solid fa-eraser"></i> Clear All</button>
+                                     <button type="button" class="btn btn-primary" id="save-canvas-btn" style="padding:6px 12px; font-size:0.8rem; display:flex; align-items:center; gap:6px;" title="Lock layout state"><i class="fa-solid fa-lock"></i> Save</button>
+                                 </div>
+                             </div>
+ 
+                             <!-- Canvas Container -->
+                             <div class="canvas-container" style="border: 2px dashed var(--border-color); border-radius: var(--radius-lg); background: #ffffff; overflow: auto; position: relative; width: 100%; height: 550px;">
+                                 <canvas id="flow-canvas" style="display: block; cursor: crosshair; background: #ffffff;"></canvas>
+                             </div>
+                         </div>
+                     </div>
+                 </section>
+
+                <!-- SECTION 2: SEPARATE INTERNAL/EXTERNAL -->
+                <section id="step2" class="section-view">
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h2 class="section-title" style="margin-bottom:0;"><span class="badge badge-step">Step 2</span> Separate Internal from External Tasks</h2>
+                            <div class="case-selector-wrapper" style="padding:4px 8px; font-size:0.85rem;">
+                                <label for="unit-select-step2"><i class="fa-solid fa-clock"></i> Time Unit:</label>
+                                <select class="form-select unit-select-trigger" id="unit-select-step2" style="font-size:0.8rem; padding:4px 8px;">
+                                    <option value="minutes">Minutes (m)</option>
+                                    <option value="seconds">Seconds (s)</option>
+                                    <option value="hours">Hours (h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="section-desc">
+                            Classify each task. If a task can be done while the machine is running (e.g. getting the next job, pre-heating the die, gathering tools, filling paperwork), it must be classified as **External**. This immediately removes that downtime from the machine stoppage window!
+                        </p>
+
+                        <div class="drag-drop-smed-container">
+                            <div class="drag-column">
+                                <h3 class="col-title header-internal"><i class="fa-solid fa-ban"></i> Internal Stoppage Tasks</h3>
+                                <p class="col-subtitle">Tasks currently stopping the machine</p>
+                                <div class="task-dropzone" id="internal-dropzone">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+
+                            <div class="drag-column">
+                                <h3 class="col-title header-external"><i class="fa-solid fa-play"></i> External Setup Tasks</h3>
+                                <p class="col-subtitle">Tasks done while machine is running</p>
+                                <div class="task-dropzone" id="external-dropzone">
+                                    <!-- Populated dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-visualization glass-card mt-4">
+                            <h3>Separation Stage Timeline (Machine Downtime Segment)</h3>
+                            <div class="timeline-bar-wrapper">
+                                <div class="timeline-segments" id="step2-timeline-segments"></div>
+                            </div>
+                            <div class="timeline-summary-text" id="step2-summary-text">
+                                Total Stoppage Downtime: <strong>90 mins</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: CONVERT INTERNAL TO EXTERNAL -->
+                <section id="step3" class="section-view">
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h2 class="section-title" style="margin-bottom:0;"><span class="badge badge-step">Step 3</span> Convert Internal Tasks to External</h2>
+                            <div class="case-selector-wrapper" style="padding:4px 8px; font-size:0.85rem;">
+                                <label for="unit-select-step3"><i class="fa-solid fa-clock"></i> Time Unit:</label>
+                                <select class="form-select unit-select-trigger" id="unit-select-step3" style="font-size:0.8rem; padding:4px 8px;">
+                                    <option value="minutes">Minutes (m)</option>
+                                    <option value="seconds">Seconds (s)</option>
+                                    <option value="hours">Hours (h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="section-desc">
+                            Analyze the remaining internal tasks. Can they be redesigned or modified to become external? Note that tasks with **Constraints** cannot be converted to external unless we use specific interventions.
+                        </p>
+
+                        <div class="conversion-workspace">
+                            <div class="conversion-left-panel">
+                                <h3>Convertible Candidates</h3>
+                                <p class="sub-instructions">Select a task to apply an engineering conversion intervention:</p>
+                                <div class="conversion-list" id="conversion-candidates-list">
+                                    <!-- Loaded by JS -->
+                                </div>
+                            </div>
+
+                            <div class="conversion-right-panel glass-card active-conversion-card" id="conversion-control-panel">
+                                <div class="no-selection-message">
+                                    <i class="fa-solid fa-gears selection-prompt-icon"></i>
+                                    <p>Select an internal task from the left list to design a conversion intervention</p>
+                                </div>
+                                <div class="conversion-active-content" style="display: none;">
+                                    <h3 id="selected-conversion-title">Task Name</h3>
+                                    <div class="constraint-info-alert mt-2" id="selected-conversion-constraint-box">
+                                        <!-- Constraint status populated by JS -->
+                                    </div>
+                                    <div id="conversion-fields-group">
+                                        <div class="conversion-field mt-3">
+                                            <label for="intervention-select">Intervention Strategy:</label>
+                                            <select id="intervention-select" class="form-select">
+                                                <!-- Dynamically filled -->
+                                            </select>
+                                        </div>
+                                        <div class="intervention-detail-box alert alert-success mt-3" id="intervention-desc-box">
+                                            Description of change
+                                        </div>
+                                        <div class="d-flex justify-content-between align-items-center mt-3">
+                                            <div>
+                                                <span class="time-savings-tag" id="intervention-savings-label">-50% Time</span>
+                                            </div>
+                                            <button class="btn btn-primary" id="apply-conversion-btn">Apply Intervention &amp; Convert</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-visualization glass-card mt-4">
+                            <h3>Post-Conversion Stage Timeline (Machine Downtime Segment)</h3>
+                            <div class="timeline-bar-wrapper">
+                                <div class="timeline-segments" id="step3-timeline-segments"></div>
+                            </div>
+                            <div class="timeline-summary-text" id="step3-summary-text">
+                                Total Stoppage Downtime: <strong>45 mins</strong>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: STREAMLINE & PARALLELIZE -->
+                <section id="step4" class="section-view">
+                    <div class="glass-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                            <h2 class="section-title" style="margin-bottom:0;"><span class="badge badge-step">Step 4</span> Streamline &amp; Parallelize Setup Operations</h2>
+                            <div class="case-selector-wrapper" style="padding:4px 8px; font-size:0.85rem;">
+                                <label for="unit-select-step4"><i class="fa-solid fa-clock"></i> Time Unit:</label>
+                                <select class="form-select unit-select-trigger" id="unit-select-step4" style="font-size:0.8rem; padding:4px 8px;">
+                                    <option value="minutes">Minutes (m)</option>
+                                    <option value="seconds">Seconds (s)</option>
+                                    <option value="hours">Hours (h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="section-desc">
+                            Finally, streamline the remaining tasks. For internal tasks, replace threaded bolts with quick-action clamps (one-touch fast bolts), standardize tool heights, and introduce parallel execution (choreographed teamwork, like F1 pit crews).
+                        </p>
+
+                        <div class="streamline-grid">
+                            <div class="streamline-panel-left glass-card">
+                                <h3>Streamlining Interventions</h3>
+                                <div class="streamline-options-list">
+                                    <div class="streamline-card">
+                                        <div class="streamline-header">
+                                            <label class="switch">
+                                                <input type="checkbox" id="streamline-fasteners">
+                                                <span class="slider round"></span>
+                                            </label>
+                                            <h4><i class="fa-solid fa-bolt"></i> Quick Fasteners &amp; Clamps <span class="info-icon" title="Standard fasteners account for up to 50% of machine assembly adjustments. Functional clamps minimize threads.">i</span></h4>
+                                        </div>
+                                        <p class="streamline-desc">
+                                            Replace traditional threaded hex nuts and bolts with quick-action clamping mechanisms (like pneumatic clamps, slide-key slots, U-shaped washers, or split threads). This eliminates the time spent hand-turning long threads, restricting bolting time to a single turn or button click.
+                                        </p>
+                                    </div>
+
+                                    <div class="streamline-card">
+                                        <div class="streamline-header">
+                                            <label class="switch">
+                                                <input type="checkbox" id="streamline-parallel">
+                                                <span class="slider round"></span>
+                                            </label>
+                                            <h4><i class="fa-solid fa-people-group"></i> Parallel Operations (Crew Teamwork) <span class="info-icon" title="Synchronizes parallel operators to work concurrently. Essential for pit stops and cleanrooms.">i</span></h4>
+                                        </div>
+                                        <p class="streamline-desc">
+                                            Redesign workflow schedules to utilize parallel teams (two-operator setups). Instead of one worker walking sequentially around the machine, Choreograph Operator A (Front platens) and Operator B (Rear alignment) working concurrently. This converts serial downtime into split parallel execution.
+                                        </p>
+                                    </div>
+
+                                    <div class="streamline-card">
+                                        <div class="streamline-header">
+                                            <label class="switch">
+                                                <input type="checkbox" id="streamline-standardize">
+                                                <span class="slider round"></span>
+                                            </label>
+                                            <h4><i class="fa-solid fa-ruler-combined"></i> Standardize Tooling &amp; Height <span class="info-icon" title="Calibrating heights offline on presets removes test runs and alignment trial errors.">i</span></h4>
+                                        </div>
+                                        <p class="streamline-desc">
+                                            Standardize machine backplates, die margins, and tool sizes. By mounting all dies on common spacers or adapter blocks, the shut-height of the press remains identical. This eliminates trial runs, manual calibrations, and sensor adjustments completely on startup.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="streamline-panel-right glass-card">
+                                <h3>Current State vs. Future State Schedule</h3>
+                                <div class="timeline-comparison-wrapper">
+                                    <div class="comparison-row">
+                                        <div class="comp-label">Current State:</div>
+                                        <div class="timeline-bar-wrapper compact">
+                                            <div class="timeline-segments" id="step4-current-segments"></div>
+                                        </div>
+                                        <div class="comp-value" id="step4-current-val">90.0m</div>
+                                    </div>
+                                    <div class="comparison-row">
+                                        <div class="comp-label">Future State:</div>
+                                        <div class="timeline-bar-wrapper compact">
+                                            <div class="timeline-segments" id="step4-future-segments"></div>
+                                        </div>
+                                        <div class="comp-value text-success" id="step4-future-val">12.0m</div>
+                                    </div>
+                                </div>
+                                <div class="streamline-success-box alert alert-success mt-4" style="display:none;" id="smed-success-alert">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <div>
+                                        <strong>Goal Reached!</strong> Setup has been optimized down to <strong><span id="target-reached-span">8.0</span> minutes</strong>. This is a single-digit changeover!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 5: RESULTS & SAVINGS -->
+                <section id="results" class="section-view">
+                    <div class="glass-card welcome-hero">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                            <h2 class="section-title text-gradient" style="margin-bottom:0;"><i class="fa-solid fa-trophy"></i> SMED Performance &amp; Capacity Calculator</h2>
+                            <div class="case-selector-wrapper" style="padding:4px 8px; font-size:0.85rem; background:rgba(255,255,255,0.15); border-color:rgba(255,255,255,0.25);">
+                                <label for="unit-select-step5" style="color:#ffffff;"><i class="fa-solid fa-clock"></i> Time Unit:</label>
+                                <select class="form-select unit-select-trigger" id="unit-select-step5" style="font-size:0.8rem; padding:4px 8px; background:#ffffff; color:#0f172a;">
+                                    <option value="minutes">Minutes (m)</option>
+                                    <option value="seconds">Seconds (s)</option>
+                                    <option value="hours">Hours (h)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <p class="section-desc">Review the operational gains, capacity release, and economic leverage enabled by your SMED interventions.</p>
+                    </div>
+
+                    <div class="results-kpi-grid">
+                        <div class="kpi-card glass-card card-downtime">
+                            <div class="kpi-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="kpi-data">
+                                <span class="kpi-label">Setup Downtime <span class="info-icon" title="Machine stoppage window. Calculated as final internal time. Goal is single-digits (under 10m).">i</span></span>
+                                <span class="kpi-val" id="result-downtime">8.0 mins</span>
+                                <span class="kpi-sub" id="result-downtime-change">from 90.0 mins (-91%)</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card glass-card card-capacity">
+                            <div class="kpi-icon"><i class="fa-solid fa-boxes-packing"></i></div>
+                            <div class="kpi-data">
+                                <span class="kpi-label">Extra Capacity release <span class="info-icon" title="Number of additional parts or procedures possible per shift due to released machine downtime.">i</span></span>
+                                <span class="kpi-val" id="result-capacity">410 parts/day</span>
+                                <span class="kpi-sub" id="result-capacity-sub">based on released machine time</span>
+                            </div>
+                        </div>
+
+                        <div class="kpi-card glass-card card-batches">
+                            <div class="kpi-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <div class="kpi-data">
+                                <span class="kpi-label">Optimum Batch Size <span class="info-icon" title="Optimized batch size scaled down proportionally with setup time reduction. Reduces JIT lead time queues.">i</span></span>
+                                <span class="kpi-val" id="result-batch">100 units</span>
+                                <span class="kpi-sub" id="result-batch-sub">reduced from 500 (-80%)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Table -->
+                    <div class="comparison-table-wrapper glass-card mt-4">
+                        <h3>Before vs. After SMED Metrics</h3>
+                        <table class="smed-table">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Before SMED</th>
+                                    <th>After SMED</th>
+                                    <th>Improvement</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Setup Changeover Time</strong></td>
+                                    <td id="table-before-time">90 min</td>
+                                    <td id="table-after-time" class="text-success font-weight-bold">8 min</td>
+                                    <td id="table-improve-time" class="text-success font-weight-bold">-91.1%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Run Batch Size</strong></td>
+                                    <td id="table-before-batch">500 units</td>
+                                    <td id="table-after-batch" class="text-success">100 units</td>
+                                    <td id="table-improve-batch" class="text-success">-80.0%</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Process Cycle Efficiency (PCE)</strong></td>
+                                    <td id="table-before-pce">0.032%</td>
+                                    <td id="table-after-pce" class="text-success">0.150%</td>
+                                    <td id="table-improve-pce" class="text-success">4.7x Increase</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>WIP Queue Lead Time</strong></td>
+                                    <td id="table-before-queue">5.4 days</td>
+                                    <td id="table-after-queue" class="text-success">0.2 days</td>
+                                    <td id="table-improve-queue" class="text-success">-96.3%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Qualitative Recommendations Generator Panel -->
+                    <div class="glass-card mt-4">
+                        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Step 5: Setup Diagnostic Recommendations</h3>
+                        <p class="section-desc">Generate tailored improvement guidelines based on your current setup configuration, optimization parameters, and constraints.</p>
+                        
+                        <div class="d-flex" style="margin-bottom:16px;">
+                            <button id="generate-recommendations-btn" class="btn btn-primary">
+                                <i class="fa-solid fa-brain"></i> Analyze Setup &amp; Generate Recommendations
+                            </button>
+                        </div>
+
+                        <div class="recommendations-box-results" id="recommendations-results-container" style="display:none;">
+                            <div class="alert alert-success" style="margin-bottom:0; display:flex; flex-direction:column; gap:12px;">
+                                <div style="display:flex; gap:16px; align-items:center;">
+                                    <i class="fa-solid fa-circle-check" style="font-size:1.5rem;"></i>
+                                    <div><strong>Analysis Completed! Contextual Recommendations Generated:</strong></div>
+                                </div>
+                                <ul id="dynamic-recommendations-list" style="margin-left:24px; font-size:0.95rem; line-height:1.6; display:flex; flex-direction:column; gap:8px;">
+                                    <!-- Populated dynamically by JS -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION 6: SMED RAG KNOWLEDGE BASE -->
+                <section id="rag" class="section-view">
+                    <div class="glass-card welcome-hero">
+                        <h2 class="section-title text-gradient"><i class="fa-solid fa-graduation-cap"></i> SMED Qualitative RAG &amp; Troubleshooting Guide</h2>
+                        <p class="section-desc">Consult setup time reduction rules, case comparisons, and guidelines derived directly from Shigeo Shingo's classic studies.</p>
+                    </div>
+
+                    <div class="glass-card">
+                        <h3><i class="fa-solid fa-lightbulb"></i> Shingo's Setup Recommendations</h3>
+                        <div class="smed-guidelines-box mt-3" style="display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+                            <div>
+                                <h4 style="margin-bottom:8px; font-weight:600;"><i class="fa-solid fa-wrench"></i> Stamping &amp; Tip Changes</h4>
+                                <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary); margin-bottom:12px;">
+                                    Offline pre-setting with standard gauges allows changing tools and blades off the machine line. This cuts lathe turnovers from 15 minutes to under 5.
+                                </p>
+                                <h4 style="margin-bottom:8px; font-weight:600;"><i class="fa-solid fa-arrows-spin"></i> Rotatable Mounting Plates</h4>
+                                <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary);">
+                                    For changing grease nozzles, keep all sizes pre-mounted on a rotatable manifold. Shifting models changes from a 12-minute replacement to a 30-second rotation.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 style="margin-bottom:8px; font-weight:600;"><i class="fa-solid fa-user-gear"></i> Pit Crew Choreography</h4>
+                                <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary); margin-bottom:12px;">
+                                    Standardize operator positions and hand signals. Use parallel crews to execute wheel switches in seconds.
+                                </p>
+                                <h4 style="margin-bottom:8px; font-weight:600;"><i class="fa-solid fa-hand-holding-hand"></i> The Standard Work Rule</h4>
+                                <p style="font-size:0.9rem; line-height:1.5; color:var(--text-secondary);">
+                                    Document pre-staged tooling locations. Pre-stages must be labeled visually so missing tools are flagged before changeover starts.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- JS Source -->
+    <script src="app.js"></script>
+</body>
+</html>
